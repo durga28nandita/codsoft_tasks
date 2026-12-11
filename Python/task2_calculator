@@ -1,0 +1,26 @@
+def calculator():
+    print("Welcome to Simple calculator")
+    while True:
+        num1=float(input("Enter the first value:"))
+        num2=float(input("Enter the second value:"))
+        print("Choose an operator (+,-,*,/,//,%,**)")
+        operator=input("Enter the operator:")
+        if operator=='+':
+            print(num1,'+',num2,'=',num1+num2)
+        elif operator=='-':
+            print(num1,'-',num2,'=',num1-num2)
+        elif operator=='*':
+            print(num1,"*",num2,'=',num1*num2)
+        elif operator=='/':
+            print(num1,"/",num2,"=",num1/num2)
+        elif operator=='//':
+            print(num1,"//",num2,"=",num1//num2)
+        elif operator=='%':
+            print(num1,"%",num2,'=',num1%num2)
+        elif operator=='**':
+            print(num1,"**",num2,"=",num1**num2)
+        else:
+            print("Invalid operator")
+calculator()
+
+

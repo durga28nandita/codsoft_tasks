@@ -1,0 +1,47 @@
+import random
+choices=['rock',"paper","scissors"]
+print("="*40)
+print("ROCK-PAPER-SCISSOR")
+print("="*40)
+user_score=0
+computer_score=0
+wantoplay='yes'
+while wantoplay=='yes':
+    user_choice=input("Enter choice: ").lower()
+    if user_choice not in choices:
+        print("Invalid user input\n")
+        continue
+    computer_choice=random.choice(choices)
+    print("You chose: ",user_choice,"\nComputer chose: ",computer_choice)
+    if user_choice==computer_choice:
+        print("TIE\n")
+    elif user_choice=='rock' and computer_choice=='paper':
+        print("COMPUTER WINS!!\n")
+        computer_score+=1
+    elif user_choice=='rock' and computer_choice=='scissors':
+        print("YOU WIN!!\n")
+        user_score+=1
+    elif user_choice=='scissors' and computer_choice=='paper':
+        print("YOU WIN!!\n")
+        user_score+=1
+    elif user_choice=='scissors' and computer_choice=='rock':
+        print("COMPUTER WINS!!\n")
+        computer_score+=1
+    elif user_choice=='paper' and computer_choice=='rock':
+        print("YOU WIN!!\n")
+        user_score+=1
+    elif user_choice=='paper' and computer_choice=='scissors':
+        print("COMPUTER WINS!!\n")
+        computer_score+=1
+    print("your_score:",user_score,"computer_score:",computer_score,"\n")
+    print("-"*40)
+    wantoplay=input("Want to continue(yes or no): ").lower()
+print("Final score:\n Your Score:",user_score,"\nComputer_score:",computer_score,'\n')
+if user_score>computer_score:
+    print("You Win!!!")
+elif user_score<computer_score:
+    print("Computer Wins!!!")
+else:
+    print("Its a Tie!!!")
+print("*"*40)
+

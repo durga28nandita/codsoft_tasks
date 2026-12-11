@@ -1,0 +1,84 @@
+contacts={}
+def add_contact():
+    name=input("Enter the name:")
+    phone_number=input("Enter a 10 digit phone number:")
+    email=input("Enter the email address:")
+    address=input("Enter the address:")
+    contacts[name]={"phone number":phone_number,"email":email,"address":address}
+    print("Contact added successfuly!")
+
+def view_contact_list():
+    if not contacts:
+        print("No contacts available")
+    else:
+        print("-"*40)
+        print(f"{'NAME':20}{'PHONE':20}")
+        print("-"*40)
+        for name,info in contacts.items():
+            print(f"{name:20}{info['phone number']:20}")
+        print("\nContacts Viewed successfully!")
+
+def search_contact():
+    search_item=input("Enter the name or the phone number:")
+    print("-"*80)
+    print(f"{'NAME':20}{'PHONE':15}{'EMAIL':25}{'ADDRESS':30}")
+    print("-"*80)
+    for name,info in contacts.items():
+        if name==search_item or info['phone number']==search_item:
+            print(f"\n{name:20}{info['phone number']:15}{info['email']:25}{info['address']:30}")
+            print("-"*80)
+            print("\nSearched the contact successfully!")
+            return 
+    print(f"{search_item} not found in contacts")
+
+
+
+def update_contact():
+    name=input("Enter the name to update:")
+    if name in contacts:
+        del contacts[name]
+        name=input("Enter the updated name:")
+        phone_number=int(input("Enter the phone number:"))
+        email=input("Enter the email:")
+        address=input("Enter the address:")
+        contacts[name]={"phone number":phone_number,"email":email,"address":address}
+        print("Updated Contact successfully!")
+    else:
+        print(f"{name} not found in contacts")
+
+def delete_contact():
+    name=input("Enter the contact to delete:")
+    if name in contacts:
+        del contacts[name]
+        print(f"Deleted {name} successfully!")
+    else:
+        print("f{name} not found in contacts.")
+
+def menu():
+    while True:
+        print("="*40+"\n     CONTACT BOOK MENU      \n"+"="*40)
+        print("1: Add Contact")
+        print("2: View Contact")
+        print("3: Search Contact")
+        print("4: Update Contact")
+        print("5: Delete Contact")
+        print("6: Exit")
+
+        choice=int(input("Enter a choice(1-6): "))
+
+        if choice==1:
+            add_contact()
+        elif choice==2:
+            view_contact_list()
+        elif choice==3:
+            search_contact()
+        elif choice==4:
+            update_contact()
+        elif choice==5:
+            delete_contact()
+        elif choice==6:
+            print("Exiting,Bye")
+            break
+        else:
+            print("Invalid choice")
+menu()

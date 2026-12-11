@@ -1,0 +1,48 @@
+tasks=[]
+while True:
+    print("1:Add task\n2:Remove task\n3:Mark as completed\n4:View task\n5:Exit\n")
+    try:
+        choice=int(input("Enter a choice(1-5):"))
+    except ValueError:
+        print("Invalid input\n")
+        continue
+    if choice==1:
+        task=input("Enter the Task: ")
+        tasks.append(task)
+        print("Added task to the TO DO LIST\n")
+    elif choice==2:
+        task=input("Enter the task to remove: ")
+        if task in tasks:
+            index=tasks.index(task)
+            del tasks[index]
+            print(task," removed\n")
+        else:
+            print(task," not found in tasks\n")
+            continue
+    elif choice==3:
+        task=input("Enter the task that is completed: ")
+        if task in tasks:
+            index=tasks.index(task)
+            if '✓' in tasks[index]:
+                print(task," is already marked as completed\n")
+            else:
+                tasks[index]+=' ✓'
+                print("\nTask marked as completed\n")
+        else:
+            print(task," not found in  tasks\n")
+            continue
+    elif choice==4:
+        if tasks==[]:
+            print("TO DO LIST is empty\n")
+        else:
+            for i,task in enumerate(tasks,start=1):
+                print(i,task,end='\n')
+            print("\nViewed all the tasks\n")
+    elif choice==5:
+        print("Exiting\n")
+        break 
+    else:
+        print("Invalid choice\n")
+        continue
+
+
