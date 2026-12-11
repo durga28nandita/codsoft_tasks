@@ -1,2 +1,2 @@
 # CODSOFT
-CODSOFT Python Programming Internship
+CODSOFT Internship
